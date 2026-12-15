@@ -23,7 +23,12 @@ It needs the MPF tools to run: build a snapshot and use `evaluation/run_mpf_agen
 repository (see Reproduce). The other adapters of the report (earlier formats, seeds, hold-outs, RL
 checkpoints) are not published.
 
-## Result in one table
+## Result in one figure and one table
+
+![Strict success on eval_v1 after each step, and the gap to the teacher](docs/progress.svg)
+
+The figure shows eval_v1 only (`python scripts/make_progress_figure.py` redraws it); the table adds the
+other two evaluation sets.
 
 Strict success, greedy decoding. `eval_v1` and `eval_v2` are 500-task held-out sets on snapshots never
 used in training (half of the instructions paraphrased); `smoke` is the first 200-task set.

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" width="900" height="510" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Strict success on eval_v1 for each step, from 21.6% for Qwen3-4B with thinking to 96.8% for the published adapter; the teacher reaches 99.8%">
+<rect width="900" height="510" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">From 21.6% to 96.8%: strict success after each step</text>
+<text x="20" y="52" font-size="13" fill="#666666">500 held-out MPF tasks (eval_v1), greedy decoding. Dashed line: the teacher, Codex gpt-6-astra.</text>
+<text x="880" y="80" font-size="12" fill="#666666" text-anchor="end">Gap to teacher (points)</text>
+<line x1="330.0" x2="330.0" y1="88" y2="432" stroke="#e6e6e6"/>
+<text x="330.0" y="450" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="420.0" x2="420.0" y1="88" y2="432" stroke="#e6e6e6"/>
+<text x="420.0" y="450" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<line x1="510.0" x2="510.0" y1="88" y2="432" stroke="#e6e6e6"/>
+<text x="510.0" y="450" font-size="12" fill="#666666" text-anchor="middle">50%</text>
+<line x1="600.0" x2="600.0" y1="88" y2="432" stroke="#e6e6e6"/>
+<text x="600.0" y="450" font-size="12" fill="#666666" text-anchor="middle">75%</text>
+<line x1="690.0" x2="690.0" y1="88" y2="432" stroke="#e6e6e6"/>
+<text x="690.0" y="450" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<text x="318" y="113.5" font-size="13" fill="#191919" text-anchor="end">Qwen3-4B, no thinking †</text>
+<rect x="330" y="100.0" width="1.8" height="18" fill="#257de0"/>
+<rect x="335.8" y="100.0" width="46" height="18" fill="#ffffff"/>
+<text x="339.8" y="113.5" font-size="13" font-weight="600" fill="#191919">0.5%</text>
+<text x="880" y="113.5" font-size="13" fill="#666666" text-anchor="end">-99.0 †</text>
+<text x="318" y="147.5" font-size="13" fill="#191919" text-anchor="end">Qwen3-4B, thinking</text>
+<path d="M330,134.0 h73.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-73.8 z" fill="#257de0"/>
+<rect x="411.8" y="134.0" width="46" height="18" fill="#ffffff"/>
+<text x="415.8" y="147.5" font-size="13" font-weight="600" fill="#191919">21.6%</text>
+<text x="880" y="147.5" font-size="13" fill="#666666" text-anchor="end">-78.2</text>
+<line x1="689.3" x2="689.3" y1="88" y2="432" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="318" y="181.5" font-size="13" fill="#191919" text-anchor="end">SFT v1: teacher tool calls only</text>
+<path d="M330,168.0 h147.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-147.2 z" fill="#257de0"/>
+<rect x="485.2" y="168.0" width="46" height="18" fill="#ffffff"/>
+<text x="489.2" y="181.5" font-size="13" font-weight="600" fill="#191919">42.0%</text>
+<text x="880" y="181.5" font-size="13" fill="#666666" text-anchor="end">-57.8</text>
+<text x="318" y="215.5" font-size="13" fill="#191919" text-anchor="end">SFT v4: + written filter-and-rank working</text>
+<path d="M330,202.0 h288.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-288.3 z" fill="#257de0"/>
+<rect x="626.3" y="202.0" width="46" height="18" fill="#ffffff"/>
+<text x="630.3" y="215.5" font-size="13" font-weight="600" fill="#191919">81.2%</text>
+<text x="880" y="215.5" font-size="13" fill="#666666" text-anchor="end">-18.6</text>
+<text x="318" y="249.5" font-size="13" fill="#191919" text-anchor="end">SFT v6: + check and fix of the ranking</text>
+<path d="M330,236.0 h317.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-317.8 z" fill="#257de0"/>
+<rect x="655.8" y="236.0" width="46" height="18" fill="#ffffff"/>
+<text x="659.8" y="249.5" font-size="13" font-weight="600" fill="#191919">89.4%</text>
+<text x="880" y="249.5" font-size="13" fill="#666666" text-anchor="end">-10.4</text>
+<text x="318" y="283.5" font-size="13" fill="#191919" text-anchor="end">v6 + 3x tasks, self-distilled</text>
+<path d="M330,270.0 h335.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-335.1 z" fill="#257de0"/>
+<rect x="673.1" y="270.0" width="46" height="18" fill="#ffffff"/>
+<text x="677.1" y="283.5" font-size="13" font-weight="600" fill="#191919">94.2%</text>
+<text x="880" y="283.5" font-size="13" fill="#666666" text-anchor="end">-5.6</text>
+<text x="318" y="317.5" font-size="13" fill="#191919" text-anchor="end">v6 + 3x tasks, teacher rollouts (control)</text>
+<path d="M330,304.0 h347.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-347.4 z" fill="#257de0"/>
+<rect x="685.4" y="304.0" width="46" height="18" fill="#ffffff"/>
+<text x="689.4" y="317.5" font-size="13" font-weight="600" fill="#191919">97.6%</text>
+<text x="880" y="317.5" font-size="13" fill="#666666" text-anchor="end">-2.2</text>
+<text x="318" y="351.5" font-size="13" fill="#191919" text-anchor="end">control + plan before the first tool call (published)</text>
+<path d="M330,338.0 h344.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-344.5 z" fill="#257de0"/>
+<rect x="682.5" y="338.0" width="46" height="18" fill="#ffffff"/>
+<text x="686.5" y="351.5" font-size="13" font-weight="600" fill="#191919">96.8%</text>
+<text x="880" y="351.5" font-size="13" fill="#666666" text-anchor="end">-3.0</text>
+<text x="318" y="385.5" font-size="13" fill="#191919" text-anchor="end">control + paraphrased training instructions</text>
+<path d="M330,372.0 h344.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-344.5 z" fill="#257de0"/>
+<rect x="682.5" y="372.0" width="46" height="18" fill="#ffffff"/>
+<text x="686.5" y="385.5" font-size="13" font-weight="600" fill="#191919">96.8%</text>
+<text x="880" y="385.5" font-size="13" fill="#666666" text-anchor="end">-3.0</text>
+<text x="318" y="419.5" font-size="13" fill="#191919" text-anchor="end">Codex gpt-6-astra (teacher)</text>
+<path d="M330,406.0 h355.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-355.3 z" fill="#9c9c9c"/>
+<rect x="693.3" y="406.0" width="46" height="18" fill="#ffffff"/>
+<text x="697.3" y="419.5" font-size="13" font-weight="600" fill="#191919">99.8%</text>
+<text x="880" y="419.5" font-size="13" fill="#666666" text-anchor="end">teacher</text>
+<text x="20" y="476" font-size="12" fill="#666666">† Measured on the 200-task smoke set (teacher there: 99.5%); not run on eval_v1. One training seed per row.</text>
+<text x="20" y="494" font-size="12" fill="#666666">The last two blue rows are two separate changes to the control, not consecutive steps.</text>
+</svg>
