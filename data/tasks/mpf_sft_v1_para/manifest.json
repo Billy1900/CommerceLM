@@ -1,0 +1,23 @@
+{
+  "by_family": {
+    "MPF-01": 251,
+    "MPF-02": 265,
+    "MPF-04": 375,
+    "MPF-06": 152
+  },
+  "by_split": {
+    "train": 840,
+    "val": 203
+  },
+  "by_template": {
+    "PARA": 398,
+    "T1": 318,
+    "T2": 327
+  },
+  "n_tasks": 1043,
+  "paraphrase_model": "gpt-6-astra",
+  "paraphrase_rejected": 0,
+  "paraphrased": 398,
+  "snapshot_id": "synth_us_20261001_train_v1",
+  "source": "data/tasks/mpf_sft_v1/tasks_hidden.jsonl"
+}

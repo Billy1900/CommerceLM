@@ -1,0 +1,41 @@
+{
+  "by_category": {
+    "led strip lights": 23,
+    "makeup brush set": 23,
+    "pet grooming glove": 16,
+    "phone case": 37,
+    "portable blender": 25,
+    "water bottle": 26,
+    "wireless earbuds": 30,
+    "yoga mat": 20
+  },
+  "by_family": {
+    "MPF-01": 50,
+    "MPF-02": 50,
+    "MPF-04": 70,
+    "MPF-06": 30
+  },
+  "by_split": {
+    "test_id": 19,
+    "test_ood_category": 16,
+    "test_ood_template": 25,
+    "train": 123,
+    "val": 17
+  },
+  "by_template": {
+    "T1": 90,
+    "T2": 83,
+    "T3": 27
+  },
+  "empty_answer_tasks": 16,
+  "generator_version": "mpf_taskgen_v1",
+  "max_turns": 12,
+  "n_tasks": 200,
+  "partial_list_tasks": 59,
+  "rejects": {
+    "empty_over_quota": 11
+  },
+  "seed": 1,
+  "snapshot_content_sha256": "99d81c6d8b266ddf44f22b80be75c50e0bb23bba3faad9c37abd256aace01d79",
+  "snapshot_id": "synth_us_20261001_v1"
+}

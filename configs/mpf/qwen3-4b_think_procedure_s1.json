@@ -1,0 +1,22 @@
+{
+  "tasks": "data/tasks/mpf_smoke_v1/tasks_hidden.jsonl",
+  "snapshot": "data/snapshots/synth_us_20261001_v1.sqlite",
+  "splits": null,
+  "limit": null,
+  "max_turns": 12,
+  "seed": 0,
+  "base_url": "http://127.0.0.1:8311/v1",
+  "concurrency": 16,
+  "out": "results/mpf/qwen3-4b_think_procedure_s1.jsonl",
+  "generation": {
+    "model": "Qwen/Qwen3-4B",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 8192,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 1
+  },
+  "system_prompt_suffix": "Procedure: (1) Call product_search with the category, market and any price bounds, without a keyword and with limit 20, and keep requesting pages with next_cursor until it is null, so that you have every candidate. (2) If the request names product attributes, call get_product_details for all candidates and keep those whose attributes match exactly. (3) If the request has a sales or growth condition or ranks by a sales metric, call get_sales_metrics for all remaining candidates; if it has a creator-share condition, call get_creator_metrics. Pass many product IDs in one call. (4) Drop every product that fails any condition; a null metric fails. (5) Sort the rest as requested, keep at most the requested number, and submit them with the obs_id of each result you used for that product. If nothing qualifies, submit an empty list."
+}

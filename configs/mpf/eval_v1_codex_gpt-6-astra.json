@@ -1,0 +1,17 @@
+{
+  "tasks": "data/tasks/mpf_eval_v1/tasks_hidden.jsonl",
+  "snapshot": "data/snapshots/synth_us_20261001_eval_v1.sqlite",
+  "splits": null,
+  "limit": null,
+  "max_turns": 12,
+  "seed": 0,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "concurrency": 6,
+  "timeout": 900,
+  "out": "results/mpf_eval_v1/codex_gpt-6-astra.jsonl",
+  "extra_args": [
+    "-c",
+    "mcp_servers.mpf.default_tools_approval_mode=\"approve\""
+  ]
+}

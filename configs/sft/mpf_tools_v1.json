@@ -1,0 +1,147 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "product_search",
+   "description": "Search the market snapshot. All given filters must hold. Results are ordered by product_id and paginated; pass next_cursor back as cursor to get the next page. Returns product_id, title, category, market and price_usd only. Titles do not reliably state product attributes; use get_product_details for attributes.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "keyword": {
+      "type": "string",
+      "description": "Words that must all appear in the title."
+     },
+     "category": {
+      "type": "string",
+      "description": "Exact category name, e.g. \"yoga mat\"."
+     },
+     "market": {
+      "type": "string",
+      "description": "Market code, e.g. \"US\". Omit to search all markets."
+     },
+     "price_min": {
+      "type": "number",
+      "description": "Minimum price in USD, inclusive."
+     },
+     "price_max": {
+      "type": "number",
+      "description": "Maximum price in USD, inclusive."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "next_cursor from the previous page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1-20 (default 20)."
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_product_details",
+   "description": "Structured attributes and metadata for up to 20 products.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "product_ids"
+    ],
+    "properties": {
+     "product_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_sales_metrics",
+   "description": "Point-in-time sales for up to 50 products: units_30d (last 30 days), units_prev_30d (the 30 days before that) and growth_30d = units_30d / units_prev_30d - 1, truncated to 4 decimals. growth_30d is null when units_prev_30d is 0; a null metric never satisfies a threshold.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "product_ids"
+    ],
+    "properties": {
+     "product_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_creator_metrics",
+   "description": "Creator attribution for up to 50 products over the last 30 days: top1_creator_share = units of the largest creator / all creator-attributed units, truncated to 4 decimals. It is null when no units are attributed to creators; a null metric never satisfies a threshold.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "product_ids"
+    ],
+    "properties": {
+     "product_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_answer",
+   "description": "Submit the final ranked list and end the episode. Each product must cite, in `evidence`, the obs_id of every tool result you relied on for that product.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "product_id",
+        "evidence"
+       ],
+       "properties": {
+        "product_id": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-10-01T00:00:00Z",
+  "content_sha256": "7ec911fa786bb93127713aa5c73dea81db3c65870dc06393c0198a7ff828d3e5",
+  "currency": "USD",
+  "generator_version": "snapshot_gen_v1",
+  "measurement_type": "estimated",
+  "path": "data/snapshots/synth_us_20261001_train_v3.sqlite",
+  "rows": {
+    "product_creator_daily": 43910,
+    "product_daily": 29713,
+    "products": 384
+  },
+  "seed": "77003",
+  "snapshot_id": "synth_us_20261001_train_v3",
+  "source": "synthetic",
+  "timezone": "UTC",
+  "training_rights_status": "synthetic_no_restriction"
+}

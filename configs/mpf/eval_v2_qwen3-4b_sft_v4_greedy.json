@@ -1,0 +1,20 @@
+{
+  "tasks": "data/tasks/mpf_eval_v2/tasks_hidden.jsonl",
+  "snapshot": "data/snapshots/synth_us_20261001_eval_v2.sqlite",
+  "splits": null,
+  "limit": null,
+  "max_turns": 12,
+  "seed": 0,
+  "base_url": "http://127.0.0.1:8316/v1",
+  "concurrency": 16,
+  "out": "results/mpf_eval_v2/qwen3-4b_sft_v4_greedy.jsonl",
+  "generation": {
+    "model": "mpf-sft-v4",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 1
+  }
+}

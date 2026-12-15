@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "tools": "configs/sft/mpf_tools_v1.json",
+  "base_url": "http://127.0.0.1:8311/v1",
+  "snapshots": {
+    "synth_us_20261001_train_v1": "data/snapshots/synth_us_20261001_train_v1.sqlite",
+    "synth_us_20261001_train_v2": "data/snapshots/synth_us_20261001_train_v2.sqlite",
+    "synth_us_20261001_train_v3": "data/snapshots/synth_us_20261001_train_v3.sqlite",
+    "synth_us_20261001_v1": "data/snapshots/synth_us_20261001_v1.sqlite",
+    "synth_us_20261001_eval_v1": "data/snapshots/synth_us_20261001_eval_v1.sqlite"
+  },
+  "concurrency": 96,
+  "tasks": [
+    "data/tasks/mpf_eval_v1/tasks_hidden.jsonl"
+  ],
+  "limit": null,
+  "out": "results/rl_diag/vote_v4_eval.json",
+  "runs": {
+    "greedy": {
+      "samples": 1,
+      "generation": {
+        "model": "mpf-sft-v4",
+        "temperature": 0,
+        "top_p": 1.0,
+        "max_tokens": 4096,
+        "seed": 2
+      }
+    },
+    "t0.7": {
+      "samples": 8,
+      "generation": {
+        "model": "mpf-sft-v4",
+        "temperature": 0.7,
+        "top_p": 1.0,
+        "max_tokens": 4096,
+        "seed": 2
+      }
+    }
+  }
+}

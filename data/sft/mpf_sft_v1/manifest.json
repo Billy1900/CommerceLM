@@ -1,0 +1,16 @@
+{
+  "rollouts": "data/sft/mpf_sft_v1/codex_gpt-6-astra_rollouts.jsonl",
+  "tasks": "data/tasks/mpf_sft_v1/tasks_hidden.jsonl",
+  "kept": {
+    "train": 840,
+    "val": 203
+  },
+  "dropped": {},
+  "by_family": {
+    "MPF-01": 251,
+    "MPF-02": 265,
+    "MPF-04": 375,
+    "MPF-06": 152
+  },
+  "assistant_turns": 5317
+}

@@ -1,0 +1,21 @@
+{
+  "answer_size_3plus": 1055,
+  "by_family": {
+    "MPF-01": 428,
+    "MPF-02": 414,
+    "MPF-04": 638,
+    "MPF-06": 244
+  },
+  "by_snapshot": {
+    "synth_us_20261001_train_v1": 577,
+    "synth_us_20261001_train_v2": 572,
+    "synth_us_20261001_train_v3": 575
+  },
+  "n_tasks": 1724,
+  "note": "RL training tasks; train split only (no held-out category, no T3); instructions deduplicated against smoke, SFT and eval sets",
+  "snapshots": {
+    "synth_us_20261001_train_v1": "data/snapshots/synth_us_20261001_train_v1.sqlite",
+    "synth_us_20261001_train_v2": "data/snapshots/synth_us_20261001_train_v2.sqlite",
+    "synth_us_20261001_train_v3": "data/snapshots/synth_us_20261001_train_v3.sqlite"
+  }
+}

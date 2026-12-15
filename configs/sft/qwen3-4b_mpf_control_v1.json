@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "train": "data/sft/mpf_control_v1/train.jsonl",
+  "val": "data/sft/mpf_sft_v6/val.jsonl",
+  "tools": "configs/sft/mpf_tools_v1.json",
+  "out": "checkpoints/qwen3-4b_mpf_control_v1",
+  "seed": 0,
+  "epochs": 2,
+  "lr": 0.0001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.05,
+  "max_len": 16384,
+  "max_batch_tokens": 24000,
+  "log_every": 20,
+  "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  }
+}

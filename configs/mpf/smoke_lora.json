@@ -1,0 +1,20 @@
+{
+  "tasks": "data/tasks/mpf_smoke_v1/tasks_hidden.jsonl",
+  "snapshot": "data/snapshots/synth_us_20261001_v1.sqlite",
+  "splits": null,
+  "limit": 20,
+  "max_turns": 12,
+  "seed": 0,
+  "base_url": "http://127.0.0.1:8311/v1",
+  "concurrency": 16,
+  "out": "results/mpf/smoke_lora.jsonl",
+  "generation": {
+    "model": "smoke",
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

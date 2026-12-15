@@ -1,0 +1,26 @@
+{
+  "by_family": {
+    "MPF-01": 130,
+    "MPF-02": 130,
+    "MPF-04": 182,
+    "MPF-06": 58
+  },
+  "by_split": {
+    "test_id": 181,
+    "test_ood_category": 63,
+    "test_ood_template": 43,
+    "test_paraphrase": 213
+  },
+  "by_template": {
+    "PARA": 250,
+    "T1": 110,
+    "T2": 95,
+    "T3": 45
+  },
+  "n_tasks": 500,
+  "paraphrase_model": "gpt-6-astra",
+  "paraphrase_rejected": 0,
+  "paraphrased": 250,
+  "snapshot_id": "synth_us_20261001_eval_v1",
+  "source": "data/tasks/mpf_eval_v1/templated/tasks_hidden.jsonl"
+}

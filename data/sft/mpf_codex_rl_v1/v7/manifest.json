@@ -1,0 +1,20 @@
+{
+  "rollouts": "data/sft/mpf_codex_rl_v1/rollouts_all.jsonl",
+  "tasks": "data/tasks/mpf_rl_v1/tasks_hidden.jsonl",
+  "working": "v7",
+  "kept": {
+    "train": 1581,
+    "val": 0
+  },
+  "dropped": {
+    "working_not_derivable": 97,
+    "evidence_incomplete": 5
+  },
+  "by_family": {
+    "MPF-01": 359,
+    "MPF-02": 385,
+    "MPF-04": 603,
+    "MPF-06": 234
+  },
+  "assistant_turns": 8103
+}

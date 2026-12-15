@@ -1,0 +1,14 @@
+{
+  "data_dir": "third_party/esci/esci-data/shopping_queries_dataset",
+  "n_queries": 300,
+  "seed": 0,
+  "base_url": "http://127.0.0.1:8311/v1",
+  "concurrency": 32,
+  "out": "results/esci/qwen3-4b_nothink",
+  "generation": {
+    "model": "Qwen/Qwen3-4B",
+    "temperature": 0,
+    "max_tokens": 4,
+    "chat_template_kwargs": {"enable_thinking": false}
+  }
+}
