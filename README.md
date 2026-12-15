@@ -28,6 +28,10 @@ used in training (half of the instructions paraphrased); `smoke` is the first 20
 | control + paraphrased training instructions | 96.8% | 94.0% | 97.0% |
 | Codex gpt-6-astra (teacher and reference) | 99.8% | 99.5% | 99.8% |
 
+The "plan before the first tool call" adapter is published at
+https://huggingface.co/HenryLa/CommerceLM-MPF-Qwen3-4B-LoRA (LoRA for `Qwen/Qwen3-4B`, with the tool schema
+and system prompt it expects). The other adapters are not published.
+
 Scope of these numbers: task types present in the training data, with new products, new wording and one
 new category. A capability removed from training is not acquired (see step 12). One training seed per
 row; three seeds of the self-distilled model span 94.2% to 96.2% on eval_v1.
