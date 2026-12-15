@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CommerceLM: local data, third-party checkouts and run outputs stay out of git (manifests only)
+/data/**
+!/data/**/
+!/data/**/manifest.json
+!/data/**/*.manifest.json
+/third_party/
+/results/
