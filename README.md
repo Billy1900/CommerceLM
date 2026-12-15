@@ -10,6 +10,19 @@ details, sales metrics, creator metrics) and submits an ordered list of product 
 observations that support each one. A deterministic verifier scores it; **strict success** means the
 exact ordered list plus valid evidence.
 
+## Trained model
+
+| | |
+|---|---|
+| Hugging Face | https://huggingface.co/HenryLa/CommerceLM-MPF-Qwen3-4B-LoRA (public) |
+| What it is | LoRA adapter for `Qwen/Qwen3-4B`: the "control + plan before the first tool call" row of the table below (format v7, `configs/sft/qwen3-4b_mpf_control_v2.json`) |
+| Scores | 96.8% / 95.5% / 96.4% strict success on eval_v1 / smoke / eval_v2 |
+| In the model repository | adapter weights, tokenizer and chat template, the tool schema `mpf_tools_v1.json`, a model card with the system prompt, the vLLM command and the request settings used in evaluation |
+
+It needs the MPF tools to run: build a snapshot and use `evaluation/run_mpf_agent.py` from this
+repository (see Reproduce). The other adapters of the report (earlier formats, seeds, hold-outs, RL
+checkpoints) are not published.
+
 ## Result in one table
 
 Strict success, greedy decoding. `eval_v1` and `eval_v2` are 500-task held-out sets on snapshots never
@@ -27,10 +40,6 @@ used in training (half of the instructions paraphrased); `smoke` is the first 20
 | control + plan before the first tool call | 96.8% | 95.5% | 96.4% |
 | control + paraphrased training instructions | 96.8% | 94.0% | 97.0% |
 | Codex gpt-6-astra (teacher and reference) | 99.8% | 99.5% | 99.8% |
-
-The "plan before the first tool call" adapter is published at
-https://huggingface.co/HenryLa/CommerceLM-MPF-Qwen3-4B-LoRA (LoRA for `Qwen/Qwen3-4B`, with the tool schema
-and system prompt it expects). The other adapters are not published.
 
 Scope of these numbers: task types present in the training data, with new products, new wording and one
 new category. A capability removed from training is not acquired (see step 12). One training seed per
@@ -148,6 +157,13 @@ uv run --with pytest python -m pytest -q
 python -m commerce_data.build_sft --working v7 --rollouts <rollouts.jsonl> --tasks <tasks_hidden.jsonl> --out data/sft/<name>
 # train, serve and evaluate one adapter (needs a GPU, vLLM, torch, peft)
 TAG=<name> NAME=<served-name> GPU=0 PORT=8311 bash scripts/gpu02/pipeline_sft_eval.sh
+# evaluate the published adapter on the 200 smoke tasks built above: download, serve, run the agent
+hf download HenryLa/CommerceLM-MPF-Qwen3-4B-LoRA --local-dir adapters/mpf-control-v2
+vllm serve Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --dtype bfloat16 \
+    --max-model-len 32768 --enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser qwen3 \
+    --enable-lora --max-lora-rank 64 --port 8318 \
+    --lora-modules mpf-control-v2=$PWD/adapters/mpf-control-v2
+python -m evaluation.run_mpf_agent --config configs/mpf/qwen3-4b_control_v2_greedy.json
 # grounding of an evaluation run
 python -m evaluation.faithfulness results/mpf_eval_v1/<run>.jsonl
 ```

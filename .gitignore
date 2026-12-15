@@ -229,3 +229,4 @@ __marimo__/
 !/data/**/*.manifest.json
 /third_party/
 /results/
+/adapters/
